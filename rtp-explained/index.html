@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What “96% RTP” Actually Means on a Slot (and Why the Same Game Can Pay Back Less)</title>
+<meta name="description" content="RTP is the most quoted number in slots and the most misread. What it measures, what it can't tell you, and where to find the figure that applies to the game you're playing.">
+<style>
+:root{--ink:#1d2433;--muted:#5b6578;--line:#dfe4ec;--bg:#fbfaf7;--card:#fff;--accent:#0f766e;--accent2:#c2410c;--soft:#e6f4f1;--warn:#fff4e5}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.62 Georgia,"Times New Roman",serif}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+h1{font:800 clamp(28px,5.4vw,40px)/1.14 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0 0 14px;letter-spacing:-.01em}
+.stand{font:400 clamp(18px,2.6vw,21px)/1.45 Georgia,serif;color:var(--muted);margin:0 0 14px}
+.byline{font:14px/1.4 system-ui,sans-serif;color:var(--muted);margin:0 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h2{font:700 24px/1.25 system-ui,sans-serif;margin:40px 0 10px}
+p{margin:0 0 16px}
+a{color:var(--accent)}
+.pull{font:700 clamp(21px,3.4vw,27px)/1.3 system-ui,sans-serif;border-left:5px solid var(--accent2);padding:4px 0 4px 18px;margin:30px 0;color:var(--ink)}
+table{width:100%;border-collapse:collapse;margin:8px 0 18px;font:15px/1.4 system-ui,sans-serif;background:var(--card);border:1px solid var(--line)}
+caption{caption-side:top;text-align:left;font:600 14px system-ui,sans-serif;color:var(--muted);padding:0 0 6px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#f1f3f7;font-weight:600}
+tfoot td{font-weight:700;background:var(--soft)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:22px 0;font-family:system-ui,sans-serif;font-size:16px;box-shadow:0 1px 2px rgba(20,30,50,.04)}
+.card h3{margin:0 0 4px;font-size:18px}
+.card .sub{margin:0 0 12px;color:var(--muted);font-size:14.5px;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0}
+label{font-size:14.5px;color:var(--muted)}
+select,input[type=number]{font:16px system-ui,sans-serif;padding:7px 9px;border:1px solid #c5ccd8;border-radius:8px;background:#fff;color:var(--ink);max-width:100%}
+input[type=number]{width:110px}
+button{font:600 15px system-ui,sans-serif;padding:9px 14px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:#fff;color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #99d5cf;outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.stat{background:#f4f6fa;border-radius:10px;padding:10px 12px}
+.stat b{display:block;font-size:20px;color:var(--ink)}
+.stat span{font-size:12.5px;color:var(--muted);line-height:1.3;display:block}
+svg{max-width:100%;height:auto;display:block}
+.chart{background:#fff;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+figure{margin:24px 0}
+figcaption{font:13.5px/1.45 system-ui,sans-serif;color:var(--muted);margin-top:8px}
+.q{margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0;padding-top:0}
+.q p{margin:0 0 8px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;background:#fff;color:var(--ink);border:1px solid #c5ccd8;font-weight:500}
+.opt.ok{border-color:var(--accent);background:var(--soft)}
+.opt.bad{border-color:var(--accent2);background:var(--warn)}
+.why{font-size:14.5px;color:var(--muted);margin:6px 0 0;display:none}
+.score{font-weight:700;margin-top:14px}
+.note{background:var(--warn);border-radius:10px;padding:12px 14px;font:15px/1.5 system-ui,sans-serif;margin:24px 0}
+ol.src{font:14px/1.5 system-ui,sans-serif;color:var(--muted);padding-left:20px}
+ol.src li{margin:0 0 6px}
+footer{font:13.5px/1.5 system-ui,sans-serif;color:var(--muted);margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:480px){body{font-size:17px}.wrap{padding:20px 16px 60px}th,td{padding:7px 6px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<p class="kicker">Slots · Explainer</p>
+<h1>What “96% RTP” actually means on a slot (and why the same game can pay back less)</h1>
+<p class="stand">RTP is the most quoted number in slots and the most misread. Here's what it measures, what it can't tell you, and where to find the figure that applies to the game you're actually playing.</p>
+<p class="byline">By Ognen Djabirski · Evergreen explainer · Interactive: spin simulator, cost calculator, 5-question quiz · 18+ only</p>
+
+<p>Put €100 through a slot with a 96% RTP and you won't get €96 back. You might get €0. You might get €400. The 96% describes what the game does across millions of spins from every player, not what it will do for you tonight.</p>
+
+<p>RTP stands for return to player: the share of all the money staked that a game is built to pay back over the long run. The UK Gambling Commission's technical standards call it the “average theoretical return to player percentage” and require the RTP, the house edge or the win probabilities to be easy to find before you gamble.<sup><a href="#s1">1</a></sup> House edge is the same number flipped: 100% minus RTP. At 96% the edge is 4%, which means roughly €4 of every €100 staked is kept by the operator, on average, in the long run.</p>
+
+<h2>Where the number comes from</h2>
+<p>Nobody types an RTP into a slot. It falls out of the paytable: every possible result, how often it comes up and what it pays. Multiply each payout by its probability, add the lot up, and that's the RTP.</p>
+<p>Here's a toy slot I made up for this piece. It isn't a real game, and it pays out on a 1-unit stake:</p>
+
+<table>
+<caption>Toy slot A, “Steady”</caption>
+<thead><tr><th>Result pays</th><th>Chance per spin</th><th>Adds to RTP</th></tr></thead>
+<tbody>
+<tr><td>0× (nothing)</td><td>62.0%</td><td>0.000</td></tr>
+<tr><td>1× (stake back)</td><td>20.0%</td><td>0.200</td></tr>
+<tr><td>2×</td><td>10.0%</td><td>0.200</td></tr>
+<tr><td>5×</td><td>6.0%</td><td>0.300</td></tr>
+<tr><td>10×</td><td>1.6%</td><td>0.160</td></tr>
+<tr><td>25×</td><td>0.4%</td><td>0.100</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>100%</td><td>0.960 = 96% RTP</td></tr></tfoot>
+</table>
+
+<p>Now a second toy slot with the same 96%, built very differently:</p>
+
+<table>
+<caption>Toy slot B, “Swingy”</caption>
+<thead><tr><th>Result pays</th><th>Chance per spin</th><th>Adds to RTP</th></tr></thead>
+<tbody>
+<tr><td>0× (nothing)</td><td>88.4%</td><td>0.000</td></tr>
+<tr><td>2×</td><td>9.0%</td><td>0.180</td></tr>
+<tr><td>5×</td><td>2.0%</td><td>0.100</td></tr>
+<tr><td>20×</td><td>0.4%</td><td>0.080</td></tr>
+<tr><td>100×</td><td>0.1%</td><td>0.100</td></tr>
+<tr><td>500×</td><td>0.1%</td><td>0.500</td></tr>
+</tbody>
+<tfoot><tr><td>Total</td><td>100%</td><td>0.960 = 96% RTP</td></tr></tfoot>
+</table>
+
+<p>Same RTP. Completely different night. Slot A hits on 38% of spins. Slot B hits on 11.6%, and just over half of its entire return comes from a spin that lands one time in a thousand.</p>
+
+<h2>See the difference for yourself</h2>
+<div class="card" id="sim" aria-labelledby="simh">
+<h3 id="simh">Spin simulator</h3>
+<p class="sub">Each line is one session of a single player staking 1 unit a spin on the toy slots above. The line shows your running profit or loss in stakes. Random every time you press the button.</p>
+<div class="row">
+<label>Game <select id="simGame"><option value="A">A · Steady (96%)</option><option value="B">B · Swingy (96%)</option></select></label>
+<label>Spins per session <select id="simSpins"><option>100</option><option selected>200</option><option>500</option><option>1000</option></select></label>
+</div>
+<div class="row">
+<button id="simRun" type="button">Run 25 sessions</button>
+<button id="simBig" class="ghost" type="button">Run 2,000 sessions (numbers only)</button>
+</div>
+<p class="sub" style="margin:10px 0 0">Results jump around from run to run. That is the point.</p>
+<div class="chart"><svg id="simSvg" viewBox="0 0 640 300" role="img" aria-label="Line chart of 25 simulated sessions showing running profit and loss"><text x="320" y="150" text-anchor="middle" fill="#8a93a5" font-family="system-ui" font-size="14">Press “Run 25 sessions”</text></svg></div>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="stAhead">–</b><span>sessions finishing ahead</span></div>
+<div class="stat"><b id="stMed">–</b><span>typical (median) result, in stakes</span></div>
+<div class="stat"><b id="stBest">–</b><span>best / worst session, in stakes</span></div>
+<div class="stat"><b id="stRtp">–</b><span>RTP actually measured over these spins (game is built for 96%)</span></div>
+</div>
+</div>
+
+<p>I ran the same test properly in a script: 20,000 sessions of 200 spins on each toy slot. On Steady, 37% of sessions finished ahead and the typical session lost about 10 stakes. On Swingy, only 20.5% finished ahead and the typical session lost about 115 stakes, but one session in 20 finished 416 stakes up or better. Both games are built for exactly 96%. Even after four million spins each, the measured figure wobbled: 95.9% for Steady, 95.0% for Swingy. That's what “long run” means. It's much longer than a night, a week or a bankroll.</p>
+
+<p class="pull">RTP tells you what the game does to the crowd. Volatility tells you what it might do to you.</p>
+
+<p>Volatility (sometimes “variance”) is the word for that spread of results, and it's a separate dial from RTP. You can see it on real games. NetEnt lists Blood Suckers at 98.00% RTP, a 45% hit frequency and a top payout of 900× the bet.<sup><a href="#s3">3</a></sup> Hacksaw rates Wanted Dead or a Wild at 4 out of 5 for volatility with a max win of 12,500× the bet.<sup><a href="#s4">4</a></sup> Both numbers come straight off the providers' own pages, and neither tells you what your next 100 spins will do.</p>
+
+<h2>One game, several RTPs</h2>
+<p>This is the part many players never hear. Studios can certify more than one version of the same slot, and the casino picks which one goes live. Hacksaw's own page for Wanted Dead or a Wild lists four RTPs: 96.38%, 94.55%, 92.33% and 88.42%.<sup><a href="#s4">4</a></sup> Same artwork, same features. Over €1,000 of stakes, the average cost is €36.20 on the top version and €115.80 on the bottom one.</p>
+
+<figure>
+<svg id="infographic" viewBox="0 0 760 470" role="img" aria-labelledby="igt igd" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<title id="igt">What RTP means in money</title>
+<desc id="igd">Top panel: of every €100 staked at 96% RTP, €96 is returned on average and €4 is kept as house edge. Bottom panel: expected cost of €1,000 of stakes for the four published RTP versions of Wanted Dead or a Wild: €36.20 at 96.38%, €54.50 at 94.55%, €76.70 at 92.33% and €115.80 at 88.42%.</desc>
+<rect width="760" height="470" fill="#ffffff"/>
+<text x="30" y="40" font-size="22" font-weight="800" fill="#1d2433">RTP in money terms</text>
+<text x="30" y="62" font-size="13.5" fill="#5b6578">Long-run averages across millions of spins, not a promise for any one session</text>
+<text x="30" y="98" font-size="15" font-weight="700" fill="#1d2433">1 · Every €100 staked at 96% RTP</text>
+<rect x="30" y="110" width="700" height="44" rx="6" fill="#e6f4f1"/>
+<rect x="30" y="110" width="672" height="44" rx="6" fill="#0f766e"/>
+<rect x="702" y="110" width="28" height="44" rx="0" fill="#c2410c"/>
+<rect x="702" y="110" width="28" height="44" rx="6" fill="#c2410c"/>
+<rect x="702" y="110" width="12" height="44" fill="#c2410c"/>
+<text x="46" y="138" font-size="15" font-weight="700" fill="#fff">€96 comes back on average</text>
+<text x="730" y="178" font-size="13" font-weight="700" fill="#c2410c" text-anchor="end">€4 house edge (100% − 96%)</text>
+<text x="30" y="226" font-size="15" font-weight="700" fill="#1d2433">2 · Same game, four published RTPs: average cost of €1,000 in stakes</text>
+<text x="30" y="246" font-size="12.5" fill="#5b6578">Wanted Dead or a Wild (Hacksaw Gaming). The casino chooses which version runs.</text>
+<g font-size="14" fill="#1d2433">
+<text x="30" y="285">96.38% RTP</text><rect x="140" y="268" width="217" height="26" rx="4" fill="#0f766e"/><text x="366" y="287" font-weight="700">€36.20</text>
+<text x="30" y="327">94.55% RTP</text><rect x="140" y="310" width="327" height="26" rx="4" fill="#0f766e"/><text x="476" y="329" font-weight="700">€54.50</text>
+<text x="30" y="369">92.33% RTP</text><rect x="140" y="352" width="460" height="26" rx="4" fill="#d97706"/><text x="609" y="371" font-weight="700">€76.70</text>
+<text x="30" y="411">88.42% RTP</text><rect x="140" y="394" width="595" height="26" rx="4" fill="#c2410c"/><text x="730" y="412" font-weight="700" fill="#fff" text-anchor="end">€115.80</text>
+</g>
+<text x="30" y="452" font-size="12" fill="#5b6578">Expected cost = stakes × (1 − RTP). RTPs from hacksawgaming.com; arithmetic by the author.</text>
+</svg>
+<figcaption>Infographic, built as SVG so the numbers stay exact. Bar lengths are scaled to the €115.80 maximum.</figcaption>
+</figure>
+
+<p>Who chooses? The operator, when it integrates the game. Pragmatic Play's own platform description, for one, lists choosing game RTPs among the things an operator configures in its admin tool.<sup><a href="#s5">5</a></sup> So the only RTP that counts is the one in the info or help screen of that game, at that casino. In Great Britain the licence standards say the information must be easy to find before you play.<sup><a href="#s1">1</a></sup> Third-party lists often show a provider's headline figure, which may not be the version your casino runs.</p>
+
+<p>Regulators set floors too. Nevada's Regulation 14.040 says gaming devices must theoretically pay back at least 75% of each wager available for play.<sup><a href="#s2">2</a></sup> That's a minimum, and it tells you nothing about any particular game.</p>
+
+<h2>What it costs to play</h2>
+<p>RTP turns into money with one line: <strong>expected loss = total staked × (1 − RTP)</strong>. Try your own numbers. It's an average, not a bill: real sessions land well above and below it.</p>
+
+<div class="card" id="calc" aria-labelledby="calch">
+<h3 id="calch">Cost calculator</h3>
+<p class="sub">Choose a stake, a number of spins and an RTP. The RTP options are the published figures quoted above.</p>
+<div class="row">
+<label>Stake per spin (€) <input id="cStake" type="number" min="0.01" step="0.01" value="1.00" inputmode="decimal"></label>
+<label>Spins <input id="cSpins" type="number" min="1" step="1" value="200" inputmode="numeric"></label>
+</div>
+<div class="row">
+<label>RTP <select id="cRtp">
+<option value="98.00">98.00% · Blood Suckers (NetEnt)</option>
+<option value="96.38" selected>96.38% · Wanted Dead or a Wild, top version</option>
+<option value="94.55">94.55% · Wanted Dead or a Wild</option>
+<option value="92.33">92.33% · Wanted Dead or a Wild</option>
+<option value="88.42">88.42% · Wanted Dead or a Wild, lowest version</option>
+<option value="custom">Other (type below)</option>
+</select></label>
+<label>Custom RTP % <input id="cCustom" type="number" min="1" max="100" step="0.01" value="96.00" inputmode="decimal"></label>
+</div>
+<div class="stats" aria-live="polite">
+<div class="stat"><b id="cStaked">–</b><span>total staked</span></div>
+<div class="stat"><b id="cReturn">–</b><span>average amount returned</span></div>
+<div class="stat"><b id="cLoss">–</b><span>average cost of the session</span></div>
+<div class="stat"><b id="cPer">–</b><span>average cost per €100 staked</span></div>
+</div>
+</div>
+
+<h2>Four checks before you trust an RTP</h2>
+<p><strong>Read it where the game shows it.</strong> The game's own info or help screen, at the casino you're using, not the lobby and not a list.</p>
+<p><strong>Remember it's a long-run average.</strong> A 98% game can still wipe out a bankroll in an evening, and a 90% game can pay a big win in ten spins.</p>
+<p><strong>Look at the ride, not just the return.</strong> Volatility, hit frequency and max win say more about how a session will feel than RTP does.</p>
+<p><strong>Check who's licensing the casino.</strong> The regulator's public register tells you which rules, including disclosure rules, apply to the site.</p>
+
+<h2>Test yourself</h2>
+<div class="card" id="quiz" aria-labelledby="quizh">
+<h3 id="quizh">Five-question RTP quiz</h3>
+<div id="quizBody"></div>
+<div class="score" id="quizScore" aria-live="polite"></div>
+</div>
+
+<div class="note"><strong>18+ only. Slots are built so that, on average, the player loses.</strong> Only stake what you can afford to lose, use deposit and time limits, and stop if it stops being fun. Free, confidential help: <a href="https://www.begambleaware.org" rel="noopener">BeGambleAware</a> (UK) and the <a href="https://www.ncpgambling.org" rel="noopener">National Council on Problem Gambling</a> (US). Check your own country's helpline too.</div>
+
+<h2>Sources</h2>
+<ol class="src">
+<li id="s1">UK Gambling Commission, Remote gambling and software technical standards, RTS 3 (requirement 3C and guidance): <a href="https://www.gamblingcommission.gov.uk/standards/remote-gambling-and-software-technical-standards/rts-3-rules-game-descriptions-and-the-likelihood-of-winning" rel="noopener">gamblingcommission.gov.uk</a></li>
+<li id="s2">Nevada Gaming Commission, Regulation 14, section 14.040(1)(a): <a href="https://www.gaming.nv.gov/siteassets/content/home/features/Regulation14.pdf" rel="noopener">gaming.nv.gov</a></li>
+<li id="s3">NetEnt, Blood Suckers game page (98.00% RTP, 45.00% hit frequency, 900× max payout): <a href="https://netent.com/games/blood-suckers" rel="noopener">netent.com</a></li>
+<li id="s4">Hacksaw Gaming, Wanted Dead or a Wild game page (volatility 4/5, max win 12,500×, RTP 96.38%; 94.55%; 92.33%; 88.42%): <a href="https://www.hacksawgaming.com/games/wanted-dead-or-a-wild/" rel="noopener">hacksawgaming.com</a></li>
+<li id="s5">Pragmatic Play, platform overview (describes an admin tool where operators “choose games RTP”): <a href="https://www.pragmaticplay.com/wp-content/uploads/2017/08/Pragmatic-Play.pdf" rel="noopener">pragmaticplay.com</a></li>
+</ol>
+<p style="font:14px/1.5 system-ui,sans-serif;color:#5b6578">Provider figures were read on 2 December 2026 and can change. The two toy slots are invented for illustration and are not real games. The 20,000-session test is reproducible with the script <code>sim_check.py</code> (fixed random seeds).</p>
+
+<footer>Written and edited by Ognen Djabirski. The simulator, calculator, quiz and infographic were built with AI assistance and checked by hand; see the process note submitted with this piece.</footer>
+</main>
+
+<script>
+(function(){
+var GAMES={
+ A:[[0,620],[1,200],[2,100],[5,60],[10,16],[25,4]],
+ B:[[0,884],[2,90],[5,20],[20,4],[100,1],[500,1]]
+};
+function spin(t){var r=Math.random()*1000,c=0;for(var i=0;i<t.length;i++){c+=t[i][1];if(r<c)return t[i][0];}return 0;}
+function session(t,n){var bal=0,path=[0];for(var i=0;i<n;i++){bal+=spin(t)-1;path.push(bal);}return path;}
+function fmt(x){return (x>0?'+':'')+Math.round(x*10)/10;}
+var svg=document.getElementById('simSvg');
+function draw(paths,n){
+ var W=640,H=300,L=46,R=12,T=14,B=30,min=0,max=0;
+ paths.forEach(function(p){p.forEach(function(v){if(v<min)min=v;if(v>max)max=v;});});
+ if(max<n*0.1)max=Math.max(max,n*0.1); if(min>-n*0.1)min=Math.min(min,-n*0.1);
+ var span=max-min,sx=function(i){return L+(W-L-R)*i/n},sy=function(v){return T+(H-T-B)*(1-(v-min)/span)};
+ var s='<rect width="640" height="300" fill="#fff"/>';
+ var ticks=5;
+ for(var k=0;k<=ticks;k++){var v=min+span*k/ticks,y=sy(v);s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'" stroke="#eef1f6"/><text x="'+(L-6)+'" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#7a8396" font-family="system-ui">'+Math.round(v)+'</text>';}
+ s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+sy(0)+'" y2="'+sy(0)+'" stroke="#1d2433" stroke-width="1.4"/>';
+ s+='<text x="'+(W-R)+'" y="'+(sy(0)-5)+'" text-anchor="end" font-size="11" fill="#1d2433" font-family="system-ui">break-even</text>';
+ s+='<text x="'+((L+W-R)/2)+'" y="'+(H-6)+'" text-anchor="middle" font-size="11.5" fill="#7a8396" font-family="system-ui">spins (0 to '+n+')</text>';
+ paths.forEach(function(p){
+  var d='M'+sx(0)+' '+sy(0);for(var i=1;i<p.length;i++)d+=' L'+sx(i).toFixed(1)+' '+sy(p[i]).toFixed(1);
+  var end=p[p.length-1];
+  s+='<path d="'+d+'" fill="none" stroke="'+(end>0?'#0f766e':'#c2410c')+'" stroke-opacity="'+(end>0?'.9':'.45')+'" stroke-width="'+(end>0?'1.8':'1.1')+'"/>';
+ });
+ svg.innerHTML=s;
+}
+function stats(finals,n,sessions){
+ var sorted=finals.slice().sort(function(a,b){return a-b;});
+ var ahead=finals.filter(function(x){return x>0;}).length;
+ var mean=finals.reduce(function(a,b){return a+b;},0)/finals.length;
+ document.getElementById('stAhead').textContent=ahead+' of '+sessions;
+ document.getElementById('stMed').textContent=fmt(sorted[Math.floor(sorted.length/2)]);
+ document.getElementById('stBest').textContent=fmt(sorted[sorted.length-1])+' / '+fmt(sorted[0]);
+ document.getElementById('stRtp').textContent=((mean+n)/n*100).toFixed(1)+'%';
+}
+document.getElementById('simRun').addEventListener('click',function(){
+ var t=GAMES[document.getElementById('simGame').value],n=+document.getElementById('simSpins').value,paths=[],finals=[];
+ for(var i=0;i<25;i++){var p=session(t,n);paths.push(p);finals.push(p[p.length-1]);}
+ draw(paths,n);stats(finals,n,25);
+});
+document.getElementById('simBig').addEventListener('click',function(){
+ var t=GAMES[document.getElementById('simGame').value],n=+document.getElementById('simSpins').value,finals=[];
+ for(var i=0;i<2000;i++){var b=0;for(var j=0;j<n;j++)b+=spin(t)-1;finals.push(b);}
+ stats(finals,n,2000);
+});
+/* calculator */
+function eur(x){return '€'+x.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function calc(){
+ var stake=Math.max(0,+document.getElementById('cStake').value||0),spins=Math.max(0,Math.floor(+document.getElementById('cSpins').value||0));
+ var sel=document.getElementById('cRtp').value,rtp=sel==='custom'?(+document.getElementById('cCustom').value||0):+sel;
+ rtp=Math.min(100,Math.max(0,rtp));
+ var total=stake*spins,ret=total*rtp/100,loss=total-ret;
+ document.getElementById('cStaked').textContent=eur(total);
+ document.getElementById('cReturn').textContent=eur(ret);
+ document.getElementById('cLoss').textContent=eur(loss);
+ document.getElementById('cPer').textContent=eur(100-rtp);
+ document.getElementById('cCustom').disabled=sel!=='custom';
+}
+['cStake','cSpins','cRtp','cCustom'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);document.getElementById(id).addEventListener('change',calc);});
+calc();
+/* quiz */
+var QS=[
+ {q:'A slot is listed at 96% RTP. You stake €100 in total. What is the most accurate statement?',o:['You will get about €96 back.','Over a very large number of spins from all players, the game is built to return about €96 per €100 staked. Your own session can be far from that.','You will lose exactly €4.'],a:1,w:'RTP is a long-run average across all play. A short session can finish at €0 or far above €100.'},
+ {q:'What is the house edge on a game with a 94.55% RTP?',o:['5.45%','94.55%','4.55%'],a:0,w:'House edge = 100% − RTP = 5.45%.'},
+ {q:'Two casinos both offer the same slot title. Which is true?',o:['They must run the same RTP.','The game can come in more than one certified version, and each casino chooses, so check the info screen.','The higher RTP always appears in the lobby.'],a:1,w:'Hacksaw, for example, lists four RTPs for one game on its own page. The one that applies is in the game info at your casino.'},
+ {q:'Two slots both have a 96% RTP. One hits on 38% of spins, the other on 11.6%. What differs most?',o:['Their long-run RTP.','How uneven the results are (volatility).','Nothing, they are the same game.'],a:1,w:'Same RTP, different spread. The second has fewer, bigger wins, so sessions swing more.'},
+ {q:'You stake €1 a spin for 500 spins on an 88.42% game. What is the average cost of the session?',o:['€57.90','€88.42','€442.10'],a:0,w:'€500 staked × (1 − 0.8842) = €57.90. Average only; real sessions vary.'}
+];
+var body=document.getElementById('quizBody'),score=0,done=0;
+QS.forEach(function(item,qi){
+ var d=document.createElement('div');d.className='q';
+ var p=document.createElement('p');p.textContent=(qi+1)+'. '+item.q;d.appendChild(p);
+ var why=document.createElement('div');why.className='why';why.textContent=item.w;
+ var btns=[];
+ item.o.forEach(function(txt,oi){
+  var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=txt;btns.push(b);
+  b.addEventListener('click',function(){
+   if(d.getAttribute('data-done'))return;d.setAttribute('data-done','1');done++;
+   btns.forEach(function(x,xi){if(xi===item.a)x.classList.add('ok');});
+   if(oi===item.a)score++;else b.classList.add('bad');
+   why.style.display='block';
+   if(done===QS.length)document.getElementById('quizScore').textContent='You got '+score+' of '+QS.length+'.';
+  });
+  d.appendChild(b);
+ });
+ d.appendChild(why);body.appendChild(d);
+});
+})();
+</script>
+</body>
+</html>
